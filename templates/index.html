@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentforce Demo Store</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <h1 class="logo">Agentforce Store</h1>
+                <div class="nav-menu">
+                    <a href="#" class="nav-link">Home</a>
+                    <a href="#" class="nav-link">Products</a>
+                    <a href="#" class="nav-link">About</a>
+                    <a href="#" class="nav-link">Contact</a>
+                    <div class="cart-icon" id="cart">
+                        🛒 <span class="cart-count" id="cart-count">0</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>Welcome to Agentforce Demo Store</h2>
+            <p>Discover amazing products with AI-powered recommendations</p>
+        </section>
+
+        <section class="products-section">
+            <div class="container">
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Search products..." />
+                    <button id="search-btn">🔍</button>
+                    <button id="clear-search" style="display: none;">Clear</button>
+                </div>
+                <h2>Our Products</h2>
+                <div class="filter-bar">
+                    <button class="filter-btn active" data-category="all">All</button>
+                    <button class="filter-btn" data-category="Electronics">Electronics</button>
+                    <button class="filter-btn" data-category="Fashion">Fashion</button>
+                    <button class="filter-btn" data-category="Home">Home</button>
+                    <button class="filter-btn" data-category="Sports">Sports</button>
+                    <button class="filter-btn" data-category="Food">Food</button>
+                    <button class="filter-btn" data-category="Kitchen">Kitchen</button>
+                </div>
+                
+                <div class="products-grid" id="products-grid">
+                    {% for product in products %}
+                    <div class="product-card" 
+                         data-product-id="{{ product.id }}" 
+                         data-category="{{ product.category }}">
+                        <div class="product-image">
+                            <img src="{{ product.image }}" alt="{{ product.name }}" loading="lazy">
+                            <div class="product-overlay">
+                                <button class="quick-view-btn" data-product-id="{{ product.id }}">Quick View</button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">{{ product.name }}</h3>
+                            <p class="product-description">{{ product.description }}</p>
+                            <div class="product-price">${{ "%.2f"|format(product.price) }}</div>
+                            <button class="add-to-cart-btn" data-product-id="{{ product.id }}">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modal-body">
+                <!-- Product details will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Analytics Dashboard (Hidden by default) -->
+    <div class="analytics-toggle">
+        <button id="analytics-btn">📊 View Analytics</button>
+    </div>
+
+    <div id="analytics-panel" class="analytics-panel hidden">
+        <div class="analytics-header">
+            <h3>User Interaction Analytics</h3>
+            <button id="close-analytics">&times;</button>
+        </div>
+        <div id="analytics-content">
+            <!-- Analytics data will be loaded here -->
+        </div>
+    </div>
+    // Add this in the analytics-grid div after the existing cards:
+<div class="analytics-card">
+    <h4>Total Searches</h4>
+    <div class="value">${data.total_searches || 0}</div>
+</div>
+
+// And add this as a new section after the existing three-column grid:
+<div style="margin-top: 2rem;">
+    <h4 style="margin-bottom: 1rem; color: #333;">Popular Search Terms</h4>
+    <div style="background: #f8f9fa; border-radius: 10px; padding: 1rem;">
+        ${Object.keys(data.search_terms || {}).length > 0 ? 
+            Object.entries(data.search_terms)
+                .sort(([,a], [,b]) => b - a)
+                .slice(0, 10)
+                .map(([term, count]) => 
+                    `<div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #eee;">
+                        <span style="font-size: 0.9rem;">"${term}"</span>
+                        <strong>${count} searches</strong>
+                    </div>`
+                ).join('') : '<p>No search data available</p>'}
+    </div>
+</div>
+
+    <!-- Products data will be loaded via API -->
+    
+    <script src="{{ url_for('static', filename='js/tracker.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+{
+  "sessions": [
+    {
+      "session_id": "session_1755162881442_caubfg8td",
+      "start_time": "2025-08-14T14:46:30.859791",
+      "interactions": [
+        {
+          "type": "hover",
+          "product_id": 2,
+          "duration": 1015,
+          "element": "product_card",
+          "session_id": "session_1755162881442_caubfg8td",
+          "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36",
+          "url": "http://127.0.0.1:5000/",
+          "timestamp": "2025-08-14T14:46:30.859791",
+          "id": "89ffeab1-c61c-42c7-9b93-a151afebc2ae"
+        },
+        {
+          "type": "hover",
+          "product_id": 3,
+          "duration": 350,
+          "element": "product_card",
+          "session_id": "session_1755162881442_caubfg8td",
+          "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36",
+          "url": "http://127.0.0.1:5000/",
+          "timestamp": "2025-08-14T14:46:31.218868",
+          "id": "e16f61b9-b769-4354-9c91-dcf148e4257b"
+        },
+        {
+          "type": "analytics_open",
+          "session_id": "session_1755162881442_caubfg8td",
+          "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36",
+          "url": "http://127.0.0.1:5000/",
+          "timestamp": "2025-08-14T14:46:31.785549",
+          "id": "fc44b6f2-b7e4-429c-8003-782f52bcd3fc"
+        },
+        {
+          "type": "hover_start",
+          "product_id": 3,
+          "element": "product_card",
+          "session_id": "session_1755162881442_caubfg8td",
+          "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36",
+          "url": "http://127.0.0.1:5000/",
+          "timestamp": "2025-08-14T14:46:32.319695",
+          "id": "04b01f69-e36d-4c70-b69d-6cfc57278248"
+        },
+        {
+          "type": "hover",
+          "product_id": 3,
+          "duration": 42,
+          "element": "product_card",
+          "session_id": "session_1755162881442_caubfg8td",
+          "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36",
+          "url": "http://127.0.0.1:5000/",
+          "timestamp": "2025-08-14T14:46:32.367663",
+          "id": "3f007701-a04a-45b8-ae42-ce9f4234fb96"
+        },
+        {
+          "type": "hover_start",
+          "product_id": 3,
+          "element": "product_card",
+          "session_id": "session_1755162881442_caubfg8td",
+          "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36",
+          "url": "http://127.0.0.1:5000/",
+          "timestamp": "2025-08-14T19:10:26.275979",
+          "id": "96a19cdd-b988-48a4-a985-411c9e85cad4"
+        },
+        {
+          "type": "hover",
+          "product_id": 3,
+          "duration": 2,
+          "element": "product_card",
+          "session_id": "session_1755162881442_caubfg8td",
+          "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36",
+          "url": "http://127.0.0.1:5000/",
+          "timestamp": "2025-08-14T19:10:26.318422",
+          "id": "1cf7ca6b-6743-41c0-8f60-68ce2e1dcc97"
+        }
+      ]
+    }
+  ]
+}
